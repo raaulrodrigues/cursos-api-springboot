@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-br" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>CursosTech - Lista de Cursos</title>
+    <style>
+        body { font-family: sans-serif; margin: 40px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        .btn { padding: 8px 12px; text-decoration: none; border-radius: 4px; color: white; }
+        .btn-add { background-color: #28a745; }
+        .btn-edit { background-color: #007bff; }
+        .btn-delete { background-color: #dc3545; }
+    </style>
+</head>
+<body>
+<h1>Catálogo de Cursos</h1>
+<p><a th:href="@{/courses/new}" class="btn btn-add">Adicionar Novo Curso</a></p>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Nome</th>
+        <th>Categoria</th>
+        <th>Ações</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="course : ${courses}">
+        <td th:text="${course.id}">1</td>
+        <td th:text="${course.name}">Nome do Curso</td>
+        <td th:text="${course.category}">Categoria</td>
+        <td>
+            <a th:href="@{/courses/edit/{id}(id=${course.id})}" class="btn btn-edit">Editar</a>
+            <a th:href="@{/courses/delete/{id}(id=${course.id})}" class="btn btn-delete" onclick="return confirm('Tem certeza que deseja excluir?');">Excluir</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>
